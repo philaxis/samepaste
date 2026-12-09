@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZCR/f1I+oH8uh9ZNyXAsFLlLx69JqvR7YFJEcf7riWA=' 'sha256-0RB5wFBBWHONHx49or958Jm7knGqgvUIxMjlTF1pK40=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Samepaste オープンベータのインストール：Windows と Android</title>
-<meta name="description" content="Samepaste の Windows 版と Android APK のダウンロード、SHA-256 の確認、Windows SmartScreen と Android の「提供元不明のアプリ」の画面の進め方、オープンベータとは何かをまとめました。">
+<title>Samepaste のインストール：Windows と Android</title>
+<meta name="description" content="Samepaste の Windows 版と Android APK のダウンロード、SHA-256 の確認、Windows SmartScreen と Android の「提供元不明のアプリ」の画面の進め方をまとめました。">
 <meta name="google-site-verification" content="X1Fdm3qgcZL0fxZb0DUC_CoPrCLImJnclVfOPvJtCV0">
 <meta name="naver-site-verification" content="fe8f8d718c2e4a43be8d1299fa1e49fc2697673d">
 <meta name="msvalidate.01" content="C7D5EFD633845BE2F704FF82D857FABB">
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://samepaste.com/install/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Samepaste">
-<meta property="og:title" content="Samepaste オープンベータのインストール：Windows と Android">
-<meta property="og:description" content="Samepaste の Windows 版と Android APK のダウンロード、SHA-256 の確認、Windows SmartScreen と Android の「提供元不明のアプリ」の画面の進め方、オープンベータとは何かをまとめました。">
+<meta property="og:title" content="Samepaste のインストール：Windows と Android">
+<meta property="og:description" content="Samepaste の Windows 版と Android APK のダウンロード、SHA-256 の確認、Windows SmartScreen と Android の「提供元不明のアプリ」の画面の進め方をまとめました。">
 <meta property="og:url" content="https://samepaste.com/ja/install/">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
@@ -31,8 +31,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Samepaste：Windows PC と Android スマホでひとつのクリップボード">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Samepaste オープンベータのインストール：Windows と Android">
-<meta name="twitter:description" content="Samepaste の Windows 版と Android APK のダウンロード、SHA-256 の確認、Windows SmartScreen と Android の「提供元不明のアプリ」の画面の進め方、オープンベータとは何かをまとめました。">
+<meta name="twitter:title" content="Samepaste のインストール：Windows と Android">
+<meta name="twitter:description" content="Samepaste の Windows 版と Android APK のダウンロード、SHA-256 の確認、Windows SmartScreen と Android の「提供元不明のアプリ」の画面の進め方をまとめました。">
 <meta name="twitter:image" content="https://samepaste.com/og-ja.png">
 <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1219" media="(prefers-color-scheme: dark)">
@@ -55,7 +55,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 if(get('sp-stats')==='off'){window['ga-disable-'+id]=true;return}
 if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 <link rel="stylesheet" href="../../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Samepaste","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android 11+","description":"Windows PC でコピーして、Android のスマホやタブレットで貼り付け。その逆も、写真やスクリーンショットもできます。オープンベータ版を無料でダウンロードできます。","url":"https://samepaste.com/ja/","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"philaxis","url":"https://github.com/philaxis"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Samepaste","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android 11+","description":"Windows PC でコピーして、Android のスマホやタブレットで貼り付け。その逆も、写真やスクリーンショットもできます。無料でダウンロードできます。","url":"https://samepaste.com/ja/","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"philaxis","url":"https://github.com/philaxis"}}</script>
 </head>
 <body>
 <header class="wrap top">
@@ -68,18 +68,18 @@ if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 </nav>
 </header>
 <main class="wrap guide install">
-<h1 class="g-title">オープンベータをインストール</h1>
-<p class="lede">Samepaste はいまオープンベータです。無料で、当面はストアではなくこのサイトからダウンロードします。Windows PC と Android のスマホやタブレットにインストールして、それぞれ同じ Google アカウントでログインしてください。</p>
+<h1 class="g-title">Samepaste をインストール</h1>
+<p class="lede">このサイトから Samepaste を無料でダウンロードできます。Windows PC と Android のスマホやタブレットにインストールして、それぞれ同じ Google アカウントでログインしてください。</p>
 <section class="inst" aria-labelledby="i-windows">
 <h2 class="u-h" id="i-windows">Windows PC</h2>
 <p class="meta">Windows 10 または 11</p>
 <div class="cta"><div class="cta-row"><a class="btn" href="https://github.com/philaxis/samepaste/releases/download/v0.8.1-beta.8/Samepaste-0.8.1-beta.8.exe" data-cta="windows" data-place="install"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.75 5.25h8.5a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1v-5.5a1 1 0 0 1 1-1zM2.75 15.25h14.5"/></svg>Windows 版をダウンロード</a></div><dl class="dl-file"><div><dt>ファイル</dt><dd><code>Samepaste-0.8.1-beta.8.exe</code></dd></div><div><dt>SHA-256</dt><dd><code class="sha">ea179ddd968b2d577306eea5c3c95ed645326eb9b173f8b2d57e3dfee5a4baec</code></dd></div></dl></div>
 <ol class="u-steps">
 <li><h3>インストーラーをダウンロード</h3><p>上のボタンからダウンロードします。ファイルはこのプロジェクトの GitHub のリリースから配布しています。</p></li>
-<li><h3>SmartScreen を通過する</h3><p>ベータ版はまだコード署名をしていないため、「WindowsによってPCが保護されました」と表示されることがあります。「詳細情報」をクリックしてファイルが Samepaste であることを確かめ、「実行」をクリックします。</p></li>
+<li><h3>SmartScreen を通過する</h3><p>Windows の実行ファイルにはコード署名がないため、「WindowsによってPCが保護されました」と表示されることがあります。「詳細情報」をクリックしてファイルが Samepaste であることを確かめ、「実行」をクリックします。</p></li>
 <li><h3>開いてログイン</h3><p>ダウンロードしたファイルを開くと Samepaste のウィンドウが開き、することを案内します。Google でログインします。</p></li>
 </ol>
-<p class="u-note">PC でベータ 1〜5 をお使いの方は、今回だけこのファイルをダウンロードして開いてください。ログインと履歴はそのまま引き継がれます。ベータ 6 からは、新しいバージョンが出ると Samepaste がお知らせし、「更新」を押すと新しくなります。</p>
+<p class="u-note">更新通知のない古い Windows 版をお使いの方は、このファイルをダウンロードして開いてください。ログインと履歴はそのまま引き継がれます。</p>
 </section>
 <section class="inst" aria-labelledby="i-android">
 <h2 class="u-h" id="i-android">Android のスマホ・タブレット</h2>
@@ -93,11 +93,6 @@ if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 <p class="u-note">メニューの名前は、スマホのメーカーによって少しずつ違います。</p>
 </section>
 <p class="u-note">ダウンロードしたファイルを確かめるには、SHA-256 を上の値と比べてください。Windows では PowerShell の Get-FileHash で確認できます。</p>
-<section class="inst" aria-labelledby="i-beta">
-<h2 class="u-h" id="i-beta">オープンベータとは</h2>
-<ul class="facts"><li>無料です。ベータ期間中は何も販売しません。</li><li>正式リリースまでに、機能、見た目、上限が変わったり、不具合が出たりすることがあります。</li><li>ベータは2026年12月31日に終わります。その後もアプリは止まらず、無料版の上限で使い続けられます。ベータをお使いの方には有料版3か月分を自動でお贈りします。ベータ 1〜5 はこれに対応していないので、それまでにベータ 6 以降に更新してください。</li><li>不具合やアイデアは <a href="https://github.com/philaxis/samepaste/issues">GitHub の Issue</a> に書き込むか、philaxis.dev@gmail.com までメールでお送りください。</li></ul>
-</section>
-<section class="inst" aria-labelledby="i-perk"><h2 class="u-h" id="i-perk">ベータ特典</h2><p>メールアドレスを残していただくと、正式リリース時に有料版を6か月無料でお使いいただけます。メールは一度だけ送り、送ったあとアドレスは削除します。<a href="https://docs.google.com/forms/d/e/1FAIpQLScU8G_8d-fXYwD1xooW-sR4P9xpmGRUOy012Z-HcWWWNpGv5Q/viewform">メールアドレスを残す</a></p></section>
 </main>
 <footer class="wrap foot-site">
 <a class="mail" href="https://github.com/philaxis" data-reveal=""><span class="sr-only">by philaxis</span><span class="typed" aria-hidden="true" style="--step:60ms"><span class="word"><span class="t" style="--i:0">b</span><span class="t" style="--i:1">y</span></span><span class="t sp" style="--i:2"> </span><span class="word"><span class="t" style="--i:3">p</span><span class="t" style="--i:4">h</span><span class="t" style="--i:5">i</span><span class="t" style="--i:6">l</span><span class="t" style="--i:7">a</span><span class="t" style="--i:8">x</span><span class="t" style="--i:9">i</span><span class="t" style="--i:10">s</span></span></span></a>

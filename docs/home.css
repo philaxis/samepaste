@@ -202,23 +202,12 @@ html:has(body.home) {
   font-size: 15px;
 }
 
-/* hero: the badge, the headline, the download buttons and, right under them, the playing scenes */
+/* hero: the headline, the download buttons and, right under them, the playing scenes */
 .hero {
   padding: 34px 20px 0;
   text-align: center;
 }
 
-.hero .badge {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 5px 14px;
-  border-radius: 99px;
-  background: var(--card);
-  box-shadow: 0 1px 3px var(--glass-shadow-near);
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-}
 
 .hero h1 {
   font-size: clamp(34px, 4.8vw, 62px);
@@ -2473,7 +2462,7 @@ html:not(.js) .flyer {
    and a pause button sit inside the current card */
 .js .hm {
   --slide: min(1180px, 88vw);
-  /* the card fills what the hero leaves of the first screen (hero: badge, headline, line, buttons) */
+  /* the card fills what the hero leaves of the first screen (hero: headline, line, buttons) */
   --slideh: max(500px, min(780px, calc(100vh - 350px)));
 }
 
@@ -2902,21 +2891,6 @@ html:not(.js) .flyer {
   color: var(--muted);
 }
 
-.price > p.note {
-  margin: 10px auto 0;
-  font-size: 15px;
-}
-
-.price > p.perk {
-  margin: 4px auto 36px;
-}
-
-.price > p.perk a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 3px;
-}
 
 /* more uses: links to the use pages, guides and the install guide, drawn as the app's list rows
    (name, its line under it, the row chevron; hairlines between) */

@@ -3643,7 +3643,7 @@ summary:focus-visible {
   font-size: 13px;
 }
 
-/* the install guide: one band per platform, then what the beta means */
+/* the install guide: one band per platform */
 
 .inst {
   margin-top: clamp(48px, 6vw, 80px);

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZCR/f1I+oH8uh9ZNyXAsFLlLx69JqvR7YFJEcf7riWA=' 'sha256-0RB5wFBBWHONHx49or958Jm7knGqgvUIxMjlTF1pK40=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Samepaste 公開測試版安裝：Windows 和 Android</title>
-<meta name="description" content="下載 Samepaste Windows 版和 Android APK、核對 SHA-256、通過 Windows SmartScreen 和 Android「不明應用程式」提示，以及公開測試代表什麼。">
+<title>安裝 Samepaste：Windows 和 Android</title>
+<meta name="description" content="下載 Samepaste Windows 版和 Android APK、核對 SHA-256，並按照步驟通過 Windows SmartScreen 和 Android「不明應用程式」提示。">
 <meta name="google-site-verification" content="X1Fdm3qgcZL0fxZb0DUC_CoPrCLImJnclVfOPvJtCV0">
 <meta name="naver-site-verification" content="fe8f8d718c2e4a43be8d1299fa1e49fc2697673d">
 <meta name="msvalidate.01" content="C7D5EFD633845BE2F704FF82D857FABB">
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://samepaste.com/install/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Samepaste">
-<meta property="og:title" content="Samepaste 公開測試版安裝：Windows 和 Android">
-<meta property="og:description" content="下載 Samepaste Windows 版和 Android APK、核對 SHA-256、通過 Windows SmartScreen 和 Android「不明應用程式」提示，以及公開測試代表什麼。">
+<meta property="og:title" content="安裝 Samepaste：Windows 和 Android">
+<meta property="og:description" content="下載 Samepaste Windows 版和 Android APK、核對 SHA-256，並按照步驟通過 Windows SmartScreen 和 Android「不明應用程式」提示。">
 <meta property="og:url" content="https://samepaste.com/zh-hant/install/">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:locale:alternate" content="en_US">
@@ -31,8 +31,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Samepaste：Windows 電腦和 Android 手機共用一個剪貼簿">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Samepaste 公開測試版安裝：Windows 和 Android">
-<meta name="twitter:description" content="下載 Samepaste Windows 版和 Android APK、核對 SHA-256、通過 Windows SmartScreen 和 Android「不明應用程式」提示，以及公開測試代表什麼。">
+<meta name="twitter:title" content="安裝 Samepaste：Windows 和 Android">
+<meta name="twitter:description" content="下載 Samepaste Windows 版和 Android APK、核對 SHA-256，並按照步驟通過 Windows SmartScreen 和 Android「不明應用程式」提示。">
 <meta name="twitter:image" content="https://samepaste.com/og-zh-hant.png">
 <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1219" media="(prefers-color-scheme: dark)">
@@ -55,7 +55,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 if(get('sp-stats')==='off'){window['ga-disable-'+id]=true;return}
 if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 <link rel="stylesheet" href="../../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Samepaste","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android 11+","description":"在 Windows 電腦上複製，就能在 Android 手機或平板上貼上，反過來也行。照片和螢幕截圖也一樣。公開測試中，免費下載。","url":"https://samepaste.com/zh-hant/","inLanguage":"zh-Hant","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"philaxis","url":"https://github.com/philaxis"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Samepaste","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android 11+","description":"在 Windows 電腦上複製，就能在 Android 手機或平板上貼上，反過來也行。照片和螢幕截圖也一樣。免費下載。","url":"https://samepaste.com/zh-hant/","inLanguage":"zh-Hant","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"philaxis","url":"https://github.com/philaxis"}}</script>
 </head>
 <body>
 <header class="wrap top">
@@ -68,18 +68,18 @@ if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 </nav>
 </header>
 <main class="wrap guide install">
-<h1 class="g-title">安裝公開測試版</h1>
-<p class="lede">Samepaste 目前是公開測試版：免費，暫時從這個網站下載，而不是應用程式商店。在 Windows 電腦和 Android 手機或平板上安裝，再於每台裝置用同一個 Google 帳戶登入。</p>
+<h1 class="g-title">安裝 Samepaste</h1>
+<p class="lede">從這個網站免費下載 Samepaste。在 Windows 電腦和 Android 手機或平板上安裝，再於每台裝置用同一個 Google 帳戶登入。</p>
 <section class="inst" aria-labelledby="i-windows">
 <h2 class="u-h" id="i-windows">Windows 電腦</h2>
 <p class="meta">Windows 10 或 11</p>
 <div class="cta"><div class="cta-row"><a class="btn" href="https://github.com/philaxis/samepaste/releases/download/v0.8.1-beta.8/Samepaste-0.8.1-beta.8.exe" data-cta="windows" data-place="install"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.75 5.25h8.5a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1v-5.5a1 1 0 0 1 1-1zM2.75 15.25h14.5"/></svg>下載 Windows 版</a></div><dl class="dl-file"><div><dt>檔案</dt><dd><code>Samepaste-0.8.1-beta.8.exe</code></dd></div><div><dt>SHA-256</dt><dd><code class="sha">ea179ddd968b2d577306eea5c3c95ed645326eb9b173f8b2d57e3dfee5a4baec</code></dd></div></dl></div>
 <ol class="u-steps">
 <li><h3>下載安裝程式</h3><p>用上面的按鈕下載。檔案來自這個專案在 GitHub 上的發布頁面。</p></li>
-<li><h3>通過 SmartScreen</h3><p>測試版還沒有程式碼簽章，Windows 可能會顯示「Windows 已保護您的電腦」。按「其他資訊」，確認檔案是 Samepaste，再按「仍要執行」。</p></li>
+<li><h3>通過 SmartScreen</h3><p>Windows 執行檔沒有程式碼簽章，因此 Windows 可能會顯示「Windows 已保護您的電腦」。按「其他資訊」，確認檔案是 Samepaste，再按「仍要執行」。</p></li>
 <li><h3>開啟並登入</h3><p>開啟下載的檔案，Samepaste 視窗會打開並告訴你接下來要做什麼。用 Google 登入。</p></li>
 </ol>
-<p class="u-note">電腦上在用測試版 1至5？這次請下載並開啟這個檔案一次，登入和記錄都會保留。從測試版 6 起，有新版本時 Samepaste 會提醒你，按「更新」就會更新。</p>
+<p class="u-note">如果你使用的舊版 Windows 應用程式沒有更新提示，請下載並開啟這個檔案，登入和記錄都會保留。</p>
 </section>
 <section class="inst" aria-labelledby="i-android">
 <h2 class="u-h" id="i-android">Android 手機或平板</h2>
@@ -93,11 +93,6 @@ if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 <p class="u-note">不同手機品牌的選單名稱會有些差異。</p>
 </section>
 <p class="u-note">要確認下載的檔案，請把它的 SHA-256 和上面的值比對。在 Windows 上，可以用 PowerShell 的 Get-FileHash 查看。</p>
-<section class="inst" aria-labelledby="i-beta">
-<h2 class="u-h" id="i-beta">公開測試代表什麼</h2>
-<ul class="facts"><li>免費。測試期間不賣任何東西。</li><li>正式推出前，功能、外觀和限制都可能改變，也可能出問題。</li><li>測試將於 2026 年 12 月 31 日結束。之後應用程式不會停止，可以依免費版的限制繼續使用；參加測試的人會自動獲得 3 個月付費版。測試版 1至5 不支援這一點，請在那之前更新到測試版 6 或更新版本。</li><li>發現問題或有想法？<a href="https://github.com/philaxis/samepaste/issues">到 GitHub 回報</a>，或寄信到 philaxis.dev@gmail.com。</li></ul>
-</section>
-<section class="inst" aria-labelledby="i-perk"><h2 class="u-h" id="i-perk">測試版福利</h2><p>留下電子郵件，正式推出時可免費使用付費版 6 個月。只寄一封信，寄出後就刪除你的地址。<a href="https://docs.google.com/forms/d/e/1FAIpQLScU8G_8d-fXYwD1xooW-sR4P9xpmGRUOy012Z-HcWWWNpGv5Q/viewform">留下電子郵件</a></p></section>
 </main>
 <footer class="wrap foot-site">
 <a class="mail" href="https://github.com/philaxis" data-reveal=""><span class="sr-only">by philaxis</span><span class="typed" aria-hidden="true" style="--step:60ms"><span class="word"><span class="t" style="--i:0">b</span><span class="t" style="--i:1">y</span></span><span class="t sp" style="--i:2"> </span><span class="word"><span class="t" style="--i:3">p</span><span class="t" style="--i:4">h</span><span class="t" style="--i:5">i</span><span class="t" style="--i:6">l</span><span class="t" style="--i:7">a</span><span class="t" style="--i:8">x</span><span class="t" style="--i:9">i</span><span class="t" style="--i:10">s</span></span></span></a>
