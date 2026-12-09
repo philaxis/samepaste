@@ -2182,7 +2182,7 @@ a:hover {
   --glass-sheen: rgb(255 255 255 / 0.55);
   --glass-shadow: rgb(30 30 38 / 0.16);
   --glass-shadow-near: rgb(30 30 38 / 0.08);
-  --display-latin: "Hahmlet", "Noto Serif KR", serif;
+  --display-latin: var(--sans);
   --flash: var(--bg);
   --shade: color-mix(in srgb, var(--ink) 45%, transparent);
   /* grey for small text: the plain decoration grey is too light for words */
@@ -2240,23 +2240,22 @@ a:hover {
   }
 }
 
-/* Japanese and Chinese: the system's own CJK faces first (no web font for them), so kanji/hanzi never
-   take Korean forms */
+/* Local CJK gothic faces keep Japanese and Chinese glyphs consistent. */
 :lang(ja) {
   --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", "Hahmlet", serif;
-  --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", "Pretendard Variable", system-ui, sans-serif;
+  --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Yu Gothic", "Noto Sans JP", monospace;
 }
 
 :lang(zh-Hans) {
   --serif: "Songti SC", STSong, "Noto Serif SC", "Noto Serif CJK SC", SimSun, "Hahmlet", serif;
-  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Pretendard Variable", system-ui, sans-serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Microsoft YaHei", "Noto Sans SC", monospace;
 }
 
 :lang(zh-Hant) {
   --serif: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", PMingLiU, "Hahmlet", serif;
-  --sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", "Pretendard Variable", system-ui, sans-serif;
+  --sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Microsoft JhengHei", "Noto Sans TC", monospace;
 }
 
@@ -2415,21 +2414,36 @@ button:active {
 }
 
 .btn:has(> svg:first-child) {
-  padding: 6px 24px 6px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px 10px 23px;
 }
 
 .btn > svg:first-child {
   flex: none;
-  box-sizing: content-box;
+  display: block;
+}
+
+.btn > svg.ico-win {
+  width: 15px;
+  height: 15px;
+}
+
+.btn > svg.ico-and {
   width: 20px;
-  height: 20px;
-  padding: 8px;
-  border-radius: 50%;
-  background: var(--slab-well);
+  height: 12px;
+}
+
+.btn > svg.ico-play {
+  width: 16px;
+  height: 18px;
 }
 
 .btn-quiet {
   background: var(--card);
+  border: 1px solid var(--line);
   box-shadow:
     0 1px 2px var(--glass-shadow-near),
     0 8px 20px -10px var(--glass-shadow);
@@ -2439,10 +2453,6 @@ button:active {
 .btn-quiet:hover {
   background: var(--card-hover);
   color: var(--ink);
-}
-
-.btn-quiet > svg:first-child {
-  background: var(--ground);
 }
 
 .linkish {
@@ -2501,11 +2511,13 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
-@media (max-width: 400px) {
+@media (max-width: 560px) {
+  .top.wrap { padding-inline: 8px; }
+
   .top,
   .home .top {
     gap: 6px;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .top nav {
@@ -2521,15 +2533,10 @@ summary:focus-visible {
     gap: 6px;
   }
 
-  /* Five-language headers with Blog don't fit at 375px; the install guide stays one tap away under
-     every download button. */
-  .top nav > a.nav-install {
-    display: none;
-  }
 
   .top a.brand {
     gap: 6px;
-    font-size: 15px;
+    font-size: 14px;
   }
 }
 
@@ -2562,6 +2569,7 @@ summary:focus-visible {
 }
 
 .lang summary::after {
+  flex: none;
   content: "";
   width: 7px;
   height: 7px;
@@ -4000,4 +4008,59 @@ summary:focus-visible {
     animation: none !important;
     transition: none !important;
   }
+}
+
+:root { --signature: "Hahmlet", serif; }
+
+/* Shared display voice; the author's signature keeps its own serif face. */
+.wrap :is(h1, h2, h3),
+.g-steps li::before,
+.u-steps li::before {
+  font-family: var(--sans);
+  font-weight: 700;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+body:lang(ja) .wrap :is(h1, h2, h3),
+body:lang(zh) .wrap :is(h1, h2, h3) { word-break: normal; }
+.by {
+  font-family: var(--signature);
+}
+.sums summary {
+  gap: 8px;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sums summary::-webkit-details-marker { display: none; }
+.sums summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+.sums[open] summary::after { transform: rotate(225deg); }
+@media (max-width: 400px) {
+  .top.wrap { padding-inline: 8px; }
+  .top nav > a, .lang summary { padding-inline: 3px; }
+  .top .brand img { width: 20px; height: 20px; }
+  .dl-file .sha { display: block; word-break: normal; }
+  .dl-file div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+@media (max-width: 375px) {
+  .top, .home .top { gap: 4px; font-size: 12px; }
+  .top a.brand { gap: 4px; font-size: 14px; }
+  .top nav > a, .lang summary { padding-inline: 2px; }
+  .lang summary { gap: 4px; }
+}
+
+@media (max-width: 340px) {
+  .top, .home .top { font-size: 11px; }
+  .top a.brand { font-size: 12px; }
+  .top .brand img { width: 18px; height: 18px; }
+  .top nav > a, .lang summary { padding-inline: 0; }
 }

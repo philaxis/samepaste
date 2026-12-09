@@ -5,7 +5,7 @@
 //    item copied gets a brief graphite ring and slides onto the clipboard's glass, one thing at a time.
 //    Pasting drops a small copy of it from the clipboard into the field, which then gets the same ring
 //  - bars, side cards, arrow keys and swipes pick a scene (window.spScenePick: bar, arrow, swipe)
-//  - each visit starts on a random scene (kept for the session), told to stats.js as window.spFirstScene
+//  - visits start on the two-device address scene, told to stats.js as window.spFirstScene
 //  - stats.js hears "sp:scene" whenever the scene in front changes (scene_view / scene_leave)
 (function () {
   var root = document.documentElement;
@@ -117,6 +117,8 @@
   function size() {
     setMode();
     var mob = innerWidth <= 700;
+    if (!mob) story.style.setProperty("--slideh", clamp(innerHeight - (story.getBoundingClientRect().top + scrollY) - 100, 440, 680) + "px");
+    else story.style.removeProperty("--slideh");
     var rw = mob ? 700 : 960;
     var rh = mob ? 780 : 520;
     var sc = parts[0].sc;
@@ -516,21 +518,10 @@
     }
   });
 
-  // a random first scene per visit (kept for the session so going back home shows the same one)
-  var first = -1;
-  try {
-    first = parts
-      .map(function (p) {
-        return p.id;
-      })
-      .indexOf((/[?&]scene=(\w+)/.exec(location.search) || [])[1] || sessionStorage.getItem("sp-first-scene"));
-  } catch (e) {}
-  if (first < 0) {
-    first = Math.floor(Math.random() * parts.length);
-    try {
-      sessionStorage.setItem("sp-first-scene", parts[first].id);
-    } catch (e) {}
-  }
+  // A direct scene link still opens that scene; ordinary visits start with PC to phone.
+  var requested = (/[?&]scene=(\w+)/.exec(location.search) || [])[1];
+  var first = parts.map(function (p) { return p.id; }).indexOf(requested || "address");
+  if (first < 0) first = 1;
   window.spFirstScene = parts[first].id;
 
   var queued = false;

@@ -59,6 +59,7 @@
   --sea-1: #14121c;
   --sea-2: #3b2a3a;
   --sea-3: #8a5a52;
+  --poster-scrim: rgb(0 0 0 / .65);
   --poster-sub: #d8d8dc;
   /* the pile's front sheet, the icon's glass: milky enough to read on, the graphite sheet a soft
      shadow through it */
@@ -85,17 +86,17 @@ body.home {
   font-family: var(--font);
 }
 
-/* Japanese and Chinese: the system's own CJK face first, so kana and hanzi never take Korean forms */
+/* Local CJK gothic faces keep Japanese and Chinese glyphs consistent. */
 body.home:lang(ja) {
-  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", "Pretendard Variable", system-ui, sans-serif;
+  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
 }
 
 body.home:lang(zh-Hans) {
-  --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Pretendard Variable", system-ui, sans-serif;
+  --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
 }
 
 body.home:lang(zh-Hant) {
-  --font: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", "Pretendard Variable", system-ui, sans-serif;
+  --font: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif;
 }
 
 html:has(body.home) {
@@ -140,8 +141,27 @@ html:has(body.home) {
 
 /* buttons: the app's own two (samepaste.css .btn), the graphite slab and the white chip */
 .hm .cta-row {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(228px, 1fr));
   justify-content: center;
   gap: 12px;
+  max-width: 100%;
+}
+
+.hm .cta-row .btn:has(> svg:first-child) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px 10px 23px;
+  border: 1px solid transparent;
+}
+
+.hm .cta-row .btn-quiet:has(> svg:first-child) { border-color: var(--line); }
+
+.hm .btn-lbl {
+  text-align: center;
+  white-space: nowrap;
 }
 
 .hm .btn {
@@ -156,7 +176,7 @@ html:has(body.home) {
   justify-content: center;
   align-items: center;
   gap: 0 14px;
-  margin-top: 6px;
+  margin-top: 16px;
   font-size: 14px;
   color: var(--muted);
 }
@@ -442,7 +462,7 @@ html:has(body.home) {
 }
 
 .screen p,
-.screen h4,
+.screen .mock-title,
 .screen dl,
 .screen dd {
   margin: 0;
@@ -741,7 +761,7 @@ html:has(body.home) {
   text-align: center;
 }
 
-.login h4 {
+.login .mock-title {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -1490,7 +1510,7 @@ html:has(body.home) {
   height: 10px;
 }
 
-.booking h4 {
+.booking .mock-title {
   margin: 10px 0 14px;
   font-size: 22px;
   font-weight: 700;
@@ -1548,8 +1568,8 @@ html:has(body.home) {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--grain);
-  opacity: 0.4;
+  background: linear-gradient(180deg, transparent 55%, var(--poster-scrim)), var(--grain);
+  opacity: 1;
 }
 
 .poster b {
@@ -1561,6 +1581,7 @@ html:has(body.home) {
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--mist);
+  background: var(--dark-4);
 }
 
 .poster small {
@@ -1570,6 +1591,7 @@ html:has(body.home) {
   z-index: 1;
   font-size: 7px;
   color: var(--poster-sub);
+  background: var(--dark-4);
 }
 
 .mapapp {
@@ -2162,7 +2184,7 @@ html:has(body.home) {
   color: var(--gpt-ink);
 }
 
-.chat2 h4 {
+.chat2 .mock-title {
   font-size: 19px;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -2463,11 +2485,11 @@ html:not(.js) .flyer {
 .js .hm {
   --slide: min(1180px, 88vw);
   /* the card fills what the hero leaves of the first screen (hero: headline, line, buttons) */
-  --slideh: max(500px, min(780px, calc(100vh - 350px)));
+  --slideh: clamp(440px, calc(100vh - 400px), 680px);
 }
 
 .js .story {
-  padding: 22px 0 10px;
+  padding: 16px 0 24px;
 }
 
 .js .stage {
@@ -2543,27 +2565,28 @@ html:not(.js) .flyer {
 }
 
 .js .rowctl {
-  position: absolute;
-  left: 50%;
-  bottom: 22px;
+  position: relative;
   z-index: 7;
   display: flex;
+  justify-content: center;
+  margin: 8px auto 0;
   align-items: center;
-  gap: 14px;
-  transform: translateX(-50%);
+  gap: 12px;
 }
 
 .rowctl .bars {
   display: flex;
   flex: none;
   gap: 6px;
-  width: 200px;
+  width: 244px;
 }
 
 .rowctl .bar {
   position: relative;
   flex: 1;
-  padding: 10px 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px 0;
   border: 0;
   background: none;
   cursor: pointer;
@@ -2599,8 +2622,8 @@ html:not(.js) .flyer {
   display: grid;
   flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 50%;
   color: var(--ink);
@@ -2877,6 +2900,7 @@ html:not(.js) .flyer {
 }
 
 .price h2 {
+  font-variant-numeric: tabular-nums;
   font-size: clamp(36px, 6vw, 64px);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -2884,6 +2908,7 @@ html:not(.js) .flyer {
 }
 
 .price > p {
+  text-wrap: balance;
   max-width: 28em;
   margin: 16px auto 0;
   font-size: clamp(17px, 2vw, 21px);
@@ -2958,16 +2983,16 @@ html:not(.js) .flyer {
   }
 
   .hero {
-    padding-top: 24px;
+    padding-top: 16px;
   }
 
   .js .hm {
     --slide: 92vw;
-    --slideh: calc(100svh - 150px);
+    --slideh: 410px;
   }
 
   .rowctl .bars {
-    width: 140px;
+    width: 244px;
   }
 
   .hfacts {
@@ -2986,4 +3011,28 @@ html:not(.js) .flyer {
     animation: none !important;
     transition: none !important;
   }
+}
+
+.hm .dl-meta a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 10px; }
+.hmore:has(+ .hhelp) { padding-bottom: 0; }
+.hhelp { padding-top: 40px; }
+@media (max-width: 700px) {
+  .hm .cta-row { grid-template-columns: minmax(272px, max-content); }
+  .hm .cta-row .btn { min-width: 0; }
+  .hero .cta { margin-top: 20px; }
+  .hero .pitch { margin-bottom: 12px; }
+  .hm .dl-line { display: grid; grid-template-columns: auto auto; gap: 6px 8px; }
+  .hm .dl-meta { display: contents; }
+  .hm .dl-meta a, .hm .sums summary { font-size: 13px; white-space: nowrap; }
+  .hm .dl-requirements { grid-column: 1 / -1; }
+  .hm .dl-sep { display: none; }
+  .hm .sums[open] { grid-column: 1 / -1; }
+  .js .scene { padding: 24px 16px; }
+  .js .story { --pw: 56px; --off: 16px; --pile-lift: 24px; }
+  .js .story[data-pile="top"] .scene .copy { margin-bottom: calc(var(--pile-lift) + var(--ph) + 8px); }
+}
+
+@media (max-width: 360px) {
+  .hm .dl-line { grid-template-columns: minmax(0, 1fr); }
+  .hm .dl-meta a, .hm .sums summary { white-space: normal; flex-wrap: wrap; }
 }
