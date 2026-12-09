@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZCR/f1I+oH8uh9ZNyXAsFLlLx69JqvR7YFJEcf7riWA=' 'sha256-0RB5wFBBWHONHx49or958Jm7knGqgvUIxMjlTF1pK40=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KDE Connect clipboard sync not working? Why Android won’t send it · Samepaste</title>
-<meta name="description" content="Since Android 10, apps can’t read the clipboard in the background, so KDE Connect needs a tap on Send clipboard. KDE’s own fixes, then a Windows option.">
+<title>KDE Connect clipboard sync not working? Android fixes · Samepaste</title>
+<meta name="description" content="Android to PC clipboard not syncing? Try Send Clipboard, check the Clipboard plugin and network, then review KDE’s log-reading workaround. Images are separate.">
 <meta name="google-site-verification" content="X1Fdm3qgcZL0fxZb0DUC_CoPrCLImJnclVfOPvJtCV0">
 <meta name="naver-site-verification" content="fe8f8d718c2e4a43be8d1299fa1e49fc2697673d">
 <meta name="msvalidate.01" content="C7D5EFD633845BE2F704FF82D857FABB">
@@ -14,8 +14,8 @@
 <link rel="alternate" hreflang="x-default" href="https://samepaste.com/guides/kde-connect-clipboard-sync-not-working/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Samepaste">
-<meta property="og:title" content="KDE Connect clipboard sync not working? Why Android won’t send it · Samepaste">
-<meta property="og:description" content="Since Android 10, apps can’t read the clipboard in the background, so KDE Connect needs a tap on Send clipboard. KDE’s own fixes, then a Windows option.">
+<meta property="og:title" content="KDE Connect clipboard sync not working? Android fixes · Samepaste">
+<meta property="og:description" content="Android to PC clipboard not syncing? Try Send Clipboard, check the Clipboard plugin and network, then review KDE’s log-reading workaround. Images are separate.">
 <meta property="og:url" content="https://samepaste.com/guides/kde-connect-clipboard-sync-not-working/">
 <meta property="og:locale" content="en_US">
 
@@ -24,8 +24,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Samepaste: one clipboard for your Windows PC and Android phone">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KDE Connect clipboard sync not working? Why Android won’t send it · Samepaste">
-<meta name="twitter:description" content="Since Android 10, apps can’t read the clipboard in the background, so KDE Connect needs a tap on Send clipboard. KDE’s own fixes, then a Windows option.">
+<meta name="twitter:title" content="KDE Connect clipboard sync not working? Android fixes · Samepaste">
+<meta name="twitter:description" content="Android to PC clipboard not syncing? Try Send Clipboard, check the Clipboard plugin and network, then review KDE’s log-reading workaround. Images are separate.">
 <meta name="twitter:image" content="https://samepaste.com/og-en.png">
 <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1219" media="(prefers-color-scheme: dark)">
@@ -62,9 +62,9 @@ if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 </header>
 <main class="wrap guide answer">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Samepaste</a><a href="../../guides/">Guides</a></nav>
-<h1 class="g-title">KDE Connect clipboard sync not working from your Android phone</h1>
+<h1 class="g-title">KDE Connect clipboard sync not working? Android send and network checks</h1>
 <p class="meta g-meta"><span>Android, Windows</span><span>Updated <time datetime="2026-11-20">2026-11-20</time></span></p>
-<div class="g-intro"><p>Copy on the computer and it shows up on the phone. Copy on the phone and nothing happens on the computer. That one-way pattern is the usual KDE Connect clipboard complaint, and it isn’t something you set up wrong. KDE’s own documentation explains it:</p></div>
+<div class="g-intro"><p>If KDE Connect clipboard sync is not working from Android to your computer, try Send Clipboard first. Then check the Clipboard plugin on both devices and whether they can reach each other on the same network. Android 10+ restricts background clipboard access; KDE also documents a log-reading workaround below.</p></div>
 <div class="g-quotes g-quote-one"><blockquote lang="en"><p>“Android 10 prevents apps from accessing the clipboard to prevent malicious apps from accessing your data. This makes the clipboard plugin in KDE Connect uncomfortable to use.”</p><cite lang="en"><a href="https://userbase.kde.org/KDEConnect">KDE UserBase, KDE Connect</a></cite></blockquote></div>
 <section class="a-sec" aria-labelledby="a-0">
 <h2 class="u-h" id="a-0">KDE Connect’s own fixes</h2>
@@ -81,14 +81,20 @@ adb -d shell am force-stop org.kde.kdeconnect_tp</code></pre></li><li><h3>Check 
 <h2 class="u-h" id="a-2">What Samepaste needs</h2>
 <ul class="facts"><li>An Android 11 or later phone and a Windows 10 or 11 PC, signed in with the same Google account. No iPhone, iPad, Mac or Linux.</li><li>Text you copy in another app: the Android app from this site notices it by itself about a second after you lift your finger. On some phones that can be late or miss one; Copy detection in Samepaste’s settings catches each copy as it happens. The Google Play version can’t read copies from other apps by itself: copy, then tap Send now on its quick settings tile.</li><li>Copies an app marks as sensitive, like a password manager’s, stay on the device they were copied on.</li><li>Free during the open beta, on up to 10 devices.</li></ul>
 </section>
+<section class="a-sec" aria-labelledby="a-3">
+<h2 class="u-h" id="a-3">Quick answers</h2>
+<p>Why does PC-to-phone work but phone-to-PC does not? Android 10+ restricts background clipboard access. KDE documents Send Clipboard as a manual way to send what you copied.</p>
+<p>Can KDE Connect sync images through its clipboard plugin? No. KDE’s documentation says its clipboard plugin does not work with images.</p>
+<p>Does Samepaste support Linux or macOS? No. Samepaste supports Windows 10 or 11 and Android 11+. Its Play build also needs Send now for text copied on the phone.</p>
+</section>
 <section class="use-cta" aria-labelledby="a-get">
 <h2 class="u-h" id="a-get">Get Samepaste</h2>
 <div class="cta"><div class="cta-row"><a class="btn" href="https://github.com/philaxis/samepaste/releases/download/v0.8.1-beta.8/Samepaste-0.8.1-beta.8.exe" data-cta="windows" data-place="guide"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.75 5.25h8.5a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1v-5.5a1 1 0 0 1 1-1zM2.75 15.25h14.5"/></svg>Download for Windows</a><a class="btn btn-quiet" href="https://github.com/philaxis/samepaste/releases/download/v0.8.1-beta.9/Samepaste-0.8.1-beta.9.apk" data-cta="apk" data-place="guide"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.85 2.75h4.3a1.6 1.6 0 0 1 1.6 1.6v11.3a1.6 1.6 0 0 1-1.6 1.6h-4.3a1.6 1.6 0 0 1-1.6-1.6V4.35a1.6 1.6 0 0 1 1.6-1.6zM9 14.5h2"/></svg>Get the Android APK</a></div>
 <div class="dl-line"><p class="dl-meta">Windows 10 and 11, Android 11 or later · <a href="../../install/">How to install the beta</a></p><details class="sums"><summary>SHA-256 checksums</summary><dl><div><dt>Windows <span class="file">Samepaste-0.8.1-beta.8.exe</span></dt><dd><code>ea179ddd968b2d577306eea5c3c95ed645326eb9b173f8b2d57e3dfee5a4baec</code></dd></div><div><dt>Android <span class="file">Samepaste-0.8.1-beta.9.apk</span></dt><dd><code>e3c70c7031ce26d312fb2f78ac24f24078fefa3f076eaed30b854e4971b71d24</code></dd></div></dl></details></div></div>
 </section>
 <section class="g-others"><h2>More guides</h2><ul class="also sp-scenes"><li><span><a class="nm" href="../../guides/phone-screen-off-stops-sync/" lang="en">Clipboard sync stops when your phone screen is off</a></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6 4 4-4 4"/></svg></li>
-<li><span><a class="nm" href="../../guides/transfer-screenshots-phone-to-laptop/" lang="en">How to transfer screenshots from your phone to your laptop</a></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6 4 4-4 4"/></svg></li>
-<li><span><a class="nm" href="../../guides/phone-link-copy-paste-not-working/" lang="en">Phone Link copy and paste not working? First check that your phone is supported</a></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6 4 4-4 4"/></svg></li>
+<li><span><a class="nm" href="../../guides/transfer-screenshots-phone-to-laptop/" lang="en">Transfer screenshots from phone to laptop: paste on Windows</a></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6 4 4-4 4"/></svg></li>
+<li><span><a class="nm" href="../../guides/phone-link-copy-paste-not-working/" lang="en">Phone Link copy and paste not working? 3 checks for Android and Windows</a></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6 4 4-4 4"/></svg></li>
 <li><span><a class="nm" href="../../guides/copy-paste-phone-to-computer/" lang="en">How do I copy and paste from my phone to my computer?</a></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6 4 4-4 4"/></svg></li>
 <li><span><a class="nm" href="../../guides/send-photo-phone-to-pc/" lang="en">How do I send a picture from my phone to my computer?</a></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6 4 4-4 4"/></svg></li></ul></section>
 </main>
