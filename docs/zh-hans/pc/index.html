@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZCR/f1I+oH8uh9ZNyXAsFLlLx69JqvR7YFJEcf7riWA=' 'sha256-0RB5wFBBWHONHx49or958Jm7knGqgvUIxMjlTF1pK40=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZCR/f1I+oH8uh9ZNyXAsFLlLx69JqvR7YFJEcf7riWA=' 'sha256-0RB5wFBBWHONHx49or958Jm7knGqgvUIxMjlTF1pK40=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Samepaste Windows 版</title>
 <meta name="description" content="用与手机或平板相同的 Google 账号登录，就会自动连接。">
@@ -56,6 +56,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 if(get('sp-stats')==='off'){window['ga-disable-'+id]=true;return}
 if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 <link rel="stylesheet" href="../../style.css">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Samepaste","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android 11+","description":"在 Windows 电脑上复制，到 Android 手机或平板上粘贴，反过来也行。照片和截图也一样。免费下载。","url":"https://samepaste.com/zh-hans/","inLanguage":"zh-Hans","installUrl":"https://play.google.com/store/apps/details?id=com.samepaste.app","sameAs":["https://play.google.com/store/apps/details?id=com.samepaste.app"],"offers":[{"@type":"Offer","name":"Free","price":0,"priceCurrency":"USD","url":"https://samepaste.com/zh-hans/pricing/"},{"@type":"Offer","name":"Pro monthly","price":2,"priceCurrency":"USD","url":"https://samepaste.com/zh-hans/pricing/","priceSpecification":{"@type":"UnitPriceSpecification","price":2,"priceCurrency":"USD","unitText":"month"}},{"@type":"Offer","name":"Pro yearly","price":10,"priceCurrency":"USD","url":"https://samepaste.com/zh-hans/pricing/","priceSpecification":{"@type":"UnitPriceSpecification","price":10,"priceCurrency":"USD","unitText":"year"}},{"@type":"Offer","name":"Pro lifetime","price":25,"priceCurrency":"USD","url":"https://samepaste.com/zh-hans/pricing/"}],"author":{"@type":"Person","name":"philaxis","url":"https://github.com/philaxis"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Samepaste","item":"https://samepaste.com/zh-hans/"},{"@type":"ListItem","position":2,"name":"Samepaste Windows 版","item":"https://samepaste.com/zh-hans/pc/"}]}</script>
 </head>

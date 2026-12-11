@@ -1,17 +1,17 @@
-/* Hallmark · v2.0.0 · theme: philaxis home world in the app's icon colours and glass (by request, inherited from philaxis.github.io; colours from the clipsync app-look, user 11-19) · genre: editorial · surface: absolute (the app's white cards and white words on its graphite slab) · job: notify (download not public) · hero: split, the name, one sentence and the notify button left, the live two-device demo right · nav: wordmark left, guides and a language menu right · footer: the typed "by philaxis" mast over one fine-print list · signature: the copied thing itself (the code, the address, the photo) lifting off one device onto the pile drawn as the app icon and landing in the other, live, in the hero carousel and in each of four scenes */
-/* Hallmark · critique: one idea per section (the hero loop, four scenes each with its own small demo, the small moves as app rows, facts as ruled rows on the app's dark ground, one price ledger); colour comes only from the app icon (grey ground, graphite slab, white cards, milky glass only on what floats) plus the app's yellow band on words a search found, never a glowing dot (user 11-19); icons are the app's own line icons; mono only for data (device and file names, codes, dates, addresses) */
+/* Hallmark · v2.0.0 · theme: philaxis home world in the app icon colours · genre: editorial · surface: absolute (white stages and graphite privacy section) · job: download · hero: centred headline and downloads above a borderless clipboard film · nav: wordmark, guides and language menu · footer: the typed "by philaxis" mast and fine print · signature: three self-hosted films show the copied address, photo and screenshot reaching their destination */
+/* Hallmark · critique: the intro film leads into a three-device relay and a single-phone example; two scrolling privacy rows precede the Free and Pro plans · icons follow the app; mono is reserved for data */
 /* Hallmark · waive 7b · the white cards, chips and the white words on the graphite slab are the app's own values (clipsync colors.xml card #FFFFFF, power_on_ink #FFFFFF) · the site follows the app's look (user 11-19, samepaste-site#10) */
 /* Hallmark · dismissed F4 · the hero's second button is the app's white chip on the grey ground, not a second filled slab; only Download for Windows is graphite */
 /* Hallmark · waive 24b · base.css spacing (18px, 22px, 14px rows) copied verbatim from the philaxis personal site · the inherited world's own rhythm, kept so the two sites read as one */
-/* Hallmark · waive 26b · no control on these pages can ever be disabled · the only buttons copy the notify address, pause the hero demo and answer the visit statistics question */
-/* Hallmark · waive 44c · scene, guide and privacy pages open with a crumb and a title, not a hero; the home hero holds the demo beside the text · read pages start reading at once, the scene demo sits right under the lede */
+/* Hallmark · waive 26b · the controls have no disabled state · the page hides unavailable playback and statistics actions */
+/* Hallmark · waive 44c · reading pages open with a breadcrumb and a title · only the home page has a film beneath its download actions */
 /* Hallmark · waive 79 · on read pages the space under the header is the title and lede, measured as empty by the hero heuristic · guides and the privacy policy are documents, not landing screens */
-/* Hallmark · waive 77 · the closing ask is one button, Tell me when it's out, and the scene steps column keeps a 760px measure · Get Samepaste is a single mail button until the download is public, kept quiet on purpose */
+/* Hallmark · waive 77 · the closing download actions follow the two plans · the narrower reading pages keep their 760px measure */
 /* Hallmark · waive 78 · How it goes and What you need sit one step under the scene title, like the guide and privacy headings · each scene page is read top to bottom, so two calm heading levels are enough */
 /* Hallmark · waive 59 · the privacy policy and guide sections are 56px apart so a long document stays continuous · Samepaste guides and the privacy page are documents read top to bottom, not landing bands */
 /* Hallmark · dismissed F19 · weights 300 (Hahmlet display), 400 body, 500 pitch, 600 labels come from the personal site's scale */
 /* Hallmark · dismissed F20 · gr-move is one sentence (from, arrow, to) that wraps, not a grid of items */
-/* Hallmark · dismissed 58 · the owner asked for four use scenes and eight small moves on the home page on top of the existing facts, price and guides (user 11-18) */
+/* Hallmark · dismissed 58 · the home page includes the three films, privacy examples, plans, FAQ and links to guides */
 /* Hallmark · dismissed F15 · 96px is base.css .mulbit, unused here; 32px and 48px are row gaps; every column gap is clamp(40px, 5vw, 80px) */
 /* Hallmark · dismissed F2 · the one three-dot ellipsis sits inside a quoted Google Play review, kept as written */
 /* Hallmark · redesign: polish · the owner requires the inherited Hallmark world; legal and pricing pages reuse the existing privacy document layout, retaining complete statutory clauses instead of applying a landing-page word budget */
@@ -2279,8 +2279,7 @@ body:lang(zh) {
 }
 
 /* No glowing dot anywhere (user 11-19). base.css draws one riding typed text and as the field caret:
-   typed text arrives letter by letter without it, and the caret is the plain text bar the home
-   carousel uses (.hcar in home.css). */
+   typed text arrives letter by letter without it, and the caret is a plain text bar. */
 .t::after {
   content: none;
 }
@@ -2691,7 +2690,7 @@ summary:focus-visible {
   animation: shutter 0.5s ease-out;
 }
 
-/* the copied thing itself crosses between the two devices (site.js), like the home carousel's flyers */
+/* the copied thing itself crosses between the two devices (site.js) */
 .sp-fly {
   position: absolute;
   top: 0;

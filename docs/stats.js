@@ -4,7 +4,7 @@
 //  - Where consent comes first (EEA/UK/CH, EU overseas regions, or a time zone that doesn't tell:
 //    empty, UTC, Etc/*): nothing from Google is loaded until "allow"; the banner asks (not when framed).
 //  - Everywhere: the footer button turns statistics off (remembered in localStorage) and back on.
-//  - Events: cta_click, download_click, scene_view, scene_leave, scene_pick, lang_switch, scroll at
+//  - Events: cta_click, download_click, scene_view, scene_leave, lang_switch, scroll at
 //    90%, and LCP / INP / CLS on leaving. Values are fixed words only (scene ids, buckets, places).
 //  - Every event waits until statistics count: in the ask regions that is after "allow".
 (function () {
@@ -68,9 +68,11 @@
       if (counting()) {
         put("sp-stats", "off");
         put("sp-consent", "denied");
-        gtag("consent", "update", { analytics_storage: "denied" });
         window["ga-disable-" + S.id] = true;
+        gtag("consent", "update", { analytics_storage: "denied" });
         dropCookies();
+        // A loaded tag can still flush earlier batches. Reopen this page with tracking disabled.
+        if (S.loaded) location.reload();
       } else {
         put("sp-stats", null);
         put("sp-consent", "granted");
@@ -113,7 +115,6 @@
   }
   paint();
 
-  if (get("sp-stats") === "off") return;
   // Every event waits for consent (counting): before "allow", after "don't allow" or "turn off", none.
   var send = function (name, params) {
     if (!counting()) return;
@@ -123,7 +124,7 @@
     gtag("event", name, params);
   };
 
-  // Scene ids as data-scene-view (lecture, address, search, otp, one_phone on the home page; otp, link,
+  // Scene ids as data-scene-view (lecture, search, otp, one_phone on the home page; otp, link,
   // photo_ai, tablet_note, one_phone on the use pages). lastScene feeds download_click.
   var lastScene = "none";
   document.addEventListener("click", function (e) {
@@ -136,7 +137,7 @@
   });
 
   // A scene counts once it sits at least half inside the middle half of the screen for over a second
-  // (in the home carousel: and is the card in front): scene_view once per scene, then scene_leave
+  // (scene_view once per scene), then scene_leave
   // once with how long it stayed when it first leaves.
   var bucket = function (ms) {
     return ms < 3000 ? "<3s" : ms < 10000 ? "3–10s" : ms < 30000 ? "10–30s" : "30s+";
@@ -156,10 +157,7 @@
   function judge(el) {
     var id = el.dataset.sceneView;
     var s = (scenes[id] = scenes[id] || {});
-    // stacked (no carousel script, or reduced motion) every scene counts like on a read page
-    var carousel = el.closest("[data-carousel]") && document.documentElement.classList.contains("js");
-    var inside = s.band && (!carousel || el.classList.contains("on"));
-    if (inside && !s.since) {
+    if (s.band && !s.since) {
       s.since = Date.now();
       s.timer = setTimeout(function () {
         s.timer = 0;
@@ -168,7 +166,7 @@
         s.viewed = true;
         send("scene_view", { scene: id });
       }, 1000);
-    } else if (!inside && s.since) leave(id, Date.now());
+    } else if (!s.band && s.since) leave(id, Date.now());
   }
   var sceneEls = document.querySelectorAll("[data-scene-view]");
   if ("IntersectionObserver" in window) {
@@ -187,10 +185,6 @@
     sceneEls.forEach(function (el) {
       mid.observe(el);
     });
-    // the carousel says when the card in front changes
-    document.addEventListener("sp:scene", function () {
-      sceneEls.forEach(judge);
-    });
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "hidden")
         Object.keys(scenes).forEach(function (id) {
@@ -199,12 +193,6 @@
     });
   }
 
-  // The home carousel calls spScenePick(id, "bar"|"arrow"|"swipe") when the visitor picks a scene,
-  // having set window.spFirstScene (its random first scene for this visit) before anything is sent.
-  var HOW = { bar: 1, arrow: 1, swipe: 1 };
-  window.spScenePick = function (id, how) {
-    if (document.querySelector('[data-carousel] [data-scene-view="' + id + '"]') && HOW[how]) send("scene_pick", { scene: id, how: how });
-  };
   var scrolled = false;
   function onScroll() {
     var d = document.documentElement;
