@@ -3036,3 +3036,7 @@ html:not(.js) .flyer {
   .hm .dl-line { grid-template-columns: minmax(0, 1fr); }
   .hm .dl-meta a, .hm .sums summary { white-space: normal; flex-wrap: wrap; }
 }
+
+.hhelp:has(+ .hfaq) { padding-bottom: 24px; }
+.hfaq h3 { margin: 16px 0 4px; font-size: 17px; font-weight: 650; }
+.hfaq p { max-width: 65ch; line-height: 1.6; color: var(--muted); }

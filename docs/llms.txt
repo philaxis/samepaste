@@ -1,0 +1,28 @@
+# Samepaste
+
+> Samepaste is a shared clipboard for Windows 10/11 PCs and Android 11+ phones and tablets. It syncs copied text and images between your own devices signed in with the same Google account.
+
+On Android, grant accessibility access and enable Copy detection to send copies from other apps when sending is set to Automatic. If detection is off or you decline access, use Send now in quick settings or the Samepaste notification. Copies marked sensitive by the source app are excluded. Automatic photo and screenshot sending uses full photo access and the enabled capture settings. Share an existing gallery photo manually.
+
+Clipboard transfers are end-to-end encrypted between your devices. Clipboard contents and clipboard history are not stored on a server. The accessibility service uses local copy events and does not send those events off the device. See the privacy policy for sign-in, optional statistics, and payment data.
+
+Free: two devices, 100 automatic sends per device per day, and unlimited manual sends on active devices. Pro removes the device and automatic-send limits for the same account. Pro prices in USD: $2 per month, $10 per year, or $25 once for lifetime. Check the app for local Play pricing and checkout for applicable taxes. Play purchases follow Google Play refund rules. For Windows web purchases through Paddle, request a refund within 14 days. Statutory rights apply.
+
+## Install and support
+
+- [Install on Android from Google Play](https://play.google.com/store/apps/details?id=com.samepaste.app)
+- [Windows installer](https://github.com/philaxis/samepaste/releases/download/v0.8.1-beta.8/Samepaste-0.8.1-beta.8.exe)
+- [Installation instructions](https://samepaste.com/install/)
+- [Pricing](https://samepaste.com/pricing/)
+- [Terms of use](https://samepaste.com/terms/)
+- [Refunds](https://samepaste.com/refund/)
+- [Privacy policy](https://samepaste.com/privacy/)
+- [Delete your data](https://samepaste.com/delete/)
+
+## Languages
+
+- English: [Home](https://samepaste.com/) · [Install](https://samepaste.com/install/) · [Guides](https://samepaste.com/guides/) · [Pricing](https://samepaste.com/pricing/) · [Privacy](https://samepaste.com/privacy/)
+- 한국어: [Home](https://samepaste.com/ko/) · [Install](https://samepaste.com/ko/install/) · [Guides](https://samepaste.com/ko/guides/) · [Pricing](https://samepaste.com/ko/pricing/) · [Privacy](https://samepaste.com/ko/privacy/)
+- 日本語: [Home](https://samepaste.com/ja/) · [Install](https://samepaste.com/ja/install/) · [Guides](https://samepaste.com/ja/guides/) · [Pricing](https://samepaste.com/ja/pricing/) · [Privacy](https://samepaste.com/ja/privacy/)
+- 简体中文: [Home](https://samepaste.com/zh-hans/) · [Install](https://samepaste.com/zh-hans/install/) · [Guides](https://samepaste.com/zh-hans/guides/) · [Pricing](https://samepaste.com/zh-hans/pricing/) · [Privacy](https://samepaste.com/zh-hans/privacy/)
+- 繁體中文: [Home](https://samepaste.com/zh-hant/) · [Install](https://samepaste.com/zh-hant/install/) · [Guides](https://samepaste.com/zh-hant/guides/) · [Pricing](https://samepaste.com/zh-hant/pricing/) · [Privacy](https://samepaste.com/zh-hant/privacy/)

@@ -14,6 +14,7 @@
 /* Hallmark · dismissed 58 · the owner asked for four use scenes and eight small moves on the home page on top of the existing facts, price and guides (user 11-18) */
 /* Hallmark · dismissed F15 · 96px is base.css .mulbit, unused here; 32px and 48px are row gaps; every column gap is clamp(40px, 5vw, 80px) */
 /* Hallmark · dismissed F2 · the one three-dot ellipsis sits inside a quoted Google Play review, kept as written */
+/* Hallmark · redesign: polish · the owner requires the inherited Hallmark world; legal and pricing pages reuse the existing privacy document layout, retaining complete statutory clauses instead of applying a landing-page word budget */
 
 /* Self-hosted fonts (site/vendor.mjs). Paths are relative to style.css at the site root. */
 

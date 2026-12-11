@@ -55,7 +55,8 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 if(get('sp-stats')==='off'){window['ga-disable-'+id]=true;return}
 if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 <link rel="stylesheet" href="../../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Samepaste","alternateName":"세임페이스트","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android 11+","description":"Windows PC에서 복사하면 안드로이드 폰·태블릿에서 바로 붙여 넣어져요. 반대로도요. 폰으로 찍은 사진과 스크린샷은 찍자마자 폰과 PC 클립보드에 들어가요. 무료로 쓸 수 있어요.","url":"https://samepaste.com/ko/","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"philaxis","url":"https://github.com/philaxis"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Samepaste","alternateName":"세임페이스트","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android 11+","description":"Windows PC에서 복사하면 안드로이드 폰·태블릿에서 바로 붙여 넣어져요. 반대로도요. 폰으로 찍은 사진과 스크린샷은 찍자마자 폰과 PC 클립보드에 들어가요. 무료로 쓸 수 있어요.","url":"https://samepaste.com/ko/","inLanguage":"ko","installUrl":"https://play.google.com/store/apps/details?id=com.samepaste.app","sameAs":["https://play.google.com/store/apps/details?id=com.samepaste.app"],"offers":[{"@type":"Offer","name":"Free","price":0,"priceCurrency":"USD","url":"https://samepaste.com/ko/pricing/"},{"@type":"Offer","name":"Pro monthly","price":2,"priceCurrency":"USD","url":"https://samepaste.com/ko/pricing/","priceSpecification":{"@type":"UnitPriceSpecification","price":2,"priceCurrency":"USD","unitText":"month"}},{"@type":"Offer","name":"Pro yearly","price":10,"priceCurrency":"USD","url":"https://samepaste.com/ko/pricing/","priceSpecification":{"@type":"UnitPriceSpecification","price":10,"priceCurrency":"USD","unitText":"year"}},{"@type":"Offer","name":"Pro lifetime","price":25,"priceCurrency":"USD","url":"https://samepaste.com/ko/pricing/"}],"author":{"@type":"Person","name":"philaxis","url":"https://github.com/philaxis"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Samepaste","item":"https://samepaste.com/ko/"},{"@type":"ListItem","position":2,"name":"Samepaste 데이터 지우기","item":"https://samepaste.com/ko/delete/"}]}</script>
 </head>
 <body>
 <header class="wrap top">
@@ -68,12 +69,13 @@ if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 </nav>
 </header>
 <main class="wrap guide privacy">
+<nav class="crumbs" aria-label="주 메뉴"><a href="../../ko/pricing/">가격</a><a href="../../ko/terms/">이용약관</a><a href="../../ko/refund/">환불·청약철회</a><a href="../../ko/privacy/">개인정보 처리방침</a><a href="../../ko/delete/" aria-current="page">데이터 지우기</a></nav>
 <h1 class="g-title">Samepaste 데이터 지우기</h1>
 <p class="meta g-meta"><span>고친 날 <time datetime="2026-11-19">2026-11-19</time></span></p>
 <div class="g-intro"><p>philaxis가 만든 클립보드 앱 Samepaste의 데이터를 지우는 법이에요. 안드로이드 폰·태블릿용(구글 플레이)과 Windows PC용 모두 해당돼요. 앱이 만든 데이터를 지우는 순서와 지운 뒤에도 남는 것을 적었어요.</p><p>Samepaste에는 따로 가입하는 계정이 없어요. 비밀번호도 없고 복사한 내용은 어느 서버에도 쌓이지 않아요. 다만 구글로 로그인하면 앱 안의 연결 서비스(Tailscale)에 계정이 하나 생겨요. 내 기기끼리 서로 찾는 데 쓰는 계정이고, 3단계에서 지워요.</p></div>
-<section class="pv" aria-labelledby="pv-0"><h2 id="pv-0">지우는 순서</h2><ol class="u-steps"><li><h3>기기마다 기록을 비우고 로그아웃하기</h3><p>Samepaste 설정에서 ‘지금 비우기’를 누르고 ‘지우기’로 한 번 더 확인해요. 이 기기의 기록이 지워지고 사진에서 읽어 둔 글자도 함께 지워져요. 이어서 설정의 ‘구글 계정’ 칸에서 로그아웃해요.</p></li><li><h3>앱 지우기</h3><p>폰, 태블릿, PC마다 Samepaste를 삭제해요. 앱이 그 기기에 남긴 것은 설정까지 모두 사라져요.</p></li><li><h3>연결 서비스 계정 지우기</h3><p><a href="https://console.tailscale.com/admin/settings/general">Tailscale 관리 화면</a>을 열고 같은 구글 계정으로 로그인해요. ‘Delete tailnet’을 누르고 ‘Delete’로 확인하면 Tailscale Inc.가 기기 목록, 기기 이름, 이메일 주소를 지워요. 나중에 그 계정으로 Samepaste에 다시 로그인하면 계정이 새로 생겨요.</p></li><li><h3>나머지는 메일로 부탁하기</h3><p>philaxis.dev@gmail.com으로 메일을 보내 로그인에 쓴 구글 계정을 알려 주세요. 어느 주소에서 보내도 되고 앱이 없어도 돼요. 구매 기록과 저에게 보낸 메일을 지운 뒤 답장을 드려요.</p></li></ol><p>같은 구글 계정으로 Tailscale을 따로 쓰고 있다면 ‘Delete tailnet’은 그 네트워크까지 지워요. 그럴 때는 <a href="https://console.tailscale.com/admin/machines">Machines 쪽</a>에서 Samepaste를 깐 기기만 골라 빼세요.</p></section>
-<section class="pv" aria-labelledby="pv-1"><h2 id="pv-1">지워지는 것</h2><ul class="facts"><li>기기의 기록과 사진에서 읽은 글자: ‘지금 비우기’를 누르거나 앱을 지우면 그 기기에서 바로 지워져요.</li><li>Tailscale Inc.가 가진 기기 이름, 이메일 주소, IP 주소: tailnet을 지우면 서버에서 지워져요. Tailscale 안내로는 진단 기록과 백업에 남은 사본도 보통 60일 안에 없어져요.</li><li>RevenueCat의 구매 기록: 메일로 부탁하면 지워요.</li><li>저에게 보낸 메일(이 요청 포함): 답장한 뒤 지워요. 이전에 베타 혜택으로 남긴 이메일 주소는 코드를 보낸 뒤 지워요.</li></ul></section>
-<section class="pv" aria-labelledby="pv-2"><h2 id="pv-2">남는 것과 보관 기간</h2><ul class="facts"><li>사용 통계와 오류 보고(보내기를 고른 경우만): 무작위 번호만 붙고 이름, 이메일 주소, 구글 계정은 들어 있지 않아서 한 사람 것만 골라 지울 수 없어요. 14개월이 지나면 저절로 지워져요.</li><li>구글 플레이와 Paddle의 구매·세금 기록: 법이 정한 기간 동안 두 회사가 보관해요.</li><li>복사한 내용: 처음부터 서버에 두지 않아서 지울 것이 없어요.</li></ul></section>
+<section class="pv" aria-labelledby="pv-0"><h2 id="pv-0">지우는 순서</h2><ol class="u-steps"><li><h3>기기마다 기록을 비우고 로그아웃하기</h3><p>Samepaste 설정에서 ‘지금 비우기’를 누르고 ‘지우기’로 한 번 더 확인해요. 이 기기의 기록이 지워지고 사진에서 읽어 둔 글자도 함께 지워져요. 이어서 설정의 ‘구글 계정’ 칸에서 로그아웃해요.</p></li><li><h3>앱 지우기</h3><p>폰, 태블릿, PC마다 Samepaste를 삭제해요. 앱이 그 기기에 남긴 것은 설정까지 모두 사라져요.</p></li><li><h3>연결 서비스 계정 지우기</h3><p><a href="https://console.tailscale.com/admin/settings/general">Tailscale 관리 화면</a>을 열고 같은 구글 계정으로 로그인해요. ‘Delete tailnet’을 누르고 ‘Delete’로 확인하면 Tailscale Inc.가 기기 목록, 기기 이름, 이메일 주소를 지워요. 나중에 그 계정으로 Samepaste에 다시 로그인하면 계정이 새로 생겨요.</p></li><li><h3>나머지는 메일로 부탁하기</h3><p>philaxis.dev@gmail.com으로 메일을 보내 로그인에 쓴 구글 계정을 알려 주세요. 어느 주소에서 보내도 되고 앱이 없어도 돼요. 요청을 받으면 RevenueCat의 Pro 권한 확인용 해시 식별자와 연결된 구매 기록을 지우고, 답장한 뒤 받은 메일도 지워요.</p></li></ol><p>같은 구글 계정으로 Tailscale을 따로 쓰고 있다면 ‘Delete tailnet’은 그 네트워크까지 지워요. 그럴 때는 <a href="https://console.tailscale.com/admin/machines">Machines 쪽</a>에서 Samepaste를 깐 기기만 골라 빼세요.</p></section>
+<section class="pv" aria-labelledby="pv-1"><h2 id="pv-1">지워지는 것</h2><ul class="facts"><li>기기의 기록과 사진에서 읽은 글자: ‘지금 비우기’를 누르거나 앱을 지우면 그 기기에서 바로 지워져요.</li><li>Tailscale Inc.가 가진 기기 이름, 이메일 주소, IP 주소: tailnet을 지우면 서버에서 지워져요. Tailscale 안내로는 진단 기록과 백업에 남은 사본도 보통 60일 안에 없어져요.</li><li>RevenueCat의 해시 식별자와 연결된 구매 기록: 메일로 부탁하면 지워요.</li><li>저에게 보낸 메일(이 요청 포함): 답장한 뒤 지워요. 이전에 베타 혜택으로 남긴 이메일 주소는 코드를 보낸 뒤 지워요.</li></ul></section>
+<section class="pv" aria-labelledby="pv-2"><h2 id="pv-2">남는 것과 보관 기간</h2><ul class="facts"><li>사용 통계와 오류 보고(보내기를 고른 경우만): 무작위 번호만 붙고 이름, 이메일 주소, 구글 계정은 들어 있지 않아서 한 사람 것만 골라 지울 수 없어요. 사용 통계는 14개월 뒤 삭제해요. 오류 보고의 보관 기간은 서비스 설정과 제공업체 정책에 따라요.</li><li>구글 플레이와 Paddle의 구매·세금 기록: 법이 정한 기간 동안 두 회사가 보관해요.</li><li>복사한 내용: 처음부터 서버에 두지 않아서 지울 것이 없어요.</li></ul></section>
 <section class="pv" aria-labelledby="pv-3"><h2 id="pv-3">더 알아보기</h2><p>기기 밖으로 나가는 것과 받는 곳은 <a href="../../ko/privacy/">개인정보 처리방침</a>에 모두 적었어요. 궁금한 점: philaxis.dev@gmail.com</p></section>
 </main>
 <footer class="wrap foot-site">
@@ -81,8 +83,12 @@ if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 <ul class="fine">
 <li>흐름 끊기는 게 싫어서 만든 것</li>
 <li><a href="mailto:philaxis.dev@gmail.com">philaxis.dev@gmail.com</a></li>
+<li><a href="../../ko/pricing/">가격</a></li>
+<li><a href="../../ko/terms/">이용약관</a></li>
+<li><a href="../../ko/refund/">환불·청약철회</a></li>
 <li><a href="../../ko/privacy/">개인정보 처리방침</a></li>
 <li><a href="../../ko/delete/">데이터 지우기</a></li>
+<li><a href="https://slint.dev">Made with Slint</a> · Windows</li>
 <li class="stats-ctl" hidden><span data-on>방문 통계가 켜져 있어요.</span><span data-off>방문 통계가 꺼져 있어요.</span> <button type="button" class="linkish" data-stats-toggle data-label-off="통계 끄기" data-label-on="통계 켜기">통계 끄기</button></li><li>© 2026 philaxis</li>
 </ul>
 </footer>

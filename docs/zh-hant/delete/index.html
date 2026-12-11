@@ -55,7 +55,8 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 if(get('sp-stats')==='off'){window['ga-disable-'+id]=true;return}
 if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 <link rel="stylesheet" href="../../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Samepaste","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android 11+","description":"在 Windows 電腦上複製，就能在 Android 手機或平板上貼上，反過來也行。照片和螢幕截圖也一樣。免費下載。","url":"https://samepaste.com/zh-hant/","inLanguage":"zh-Hant","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"philaxis","url":"https://github.com/philaxis"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Samepaste","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android 11+","description":"在 Windows 電腦上複製，就能在 Android 手機或平板上貼上，反過來也行。照片和螢幕截圖也一樣。免費下載。","url":"https://samepaste.com/zh-hant/","inLanguage":"zh-Hant","installUrl":"https://play.google.com/store/apps/details?id=com.samepaste.app","sameAs":["https://play.google.com/store/apps/details?id=com.samepaste.app"],"offers":[{"@type":"Offer","name":"Free","price":0,"priceCurrency":"USD","url":"https://samepaste.com/zh-hant/pricing/"},{"@type":"Offer","name":"Pro monthly","price":2,"priceCurrency":"USD","url":"https://samepaste.com/zh-hant/pricing/","priceSpecification":{"@type":"UnitPriceSpecification","price":2,"priceCurrency":"USD","unitText":"month"}},{"@type":"Offer","name":"Pro yearly","price":10,"priceCurrency":"USD","url":"https://samepaste.com/zh-hant/pricing/","priceSpecification":{"@type":"UnitPriceSpecification","price":10,"priceCurrency":"USD","unitText":"year"}},{"@type":"Offer","name":"Pro lifetime","price":25,"priceCurrency":"USD","url":"https://samepaste.com/zh-hant/pricing/"}],"author":{"@type":"Person","name":"philaxis","url":"https://github.com/philaxis"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Samepaste","item":"https://samepaste.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"刪除 Samepaste 資料","item":"https://samepaste.com/zh-hant/delete/"}]}</script>
 </head>
 <body>
 <header class="wrap top">
@@ -68,12 +69,13 @@ if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 </nav>
 </header>
 <main class="wrap guide privacy">
+<nav class="crumbs" aria-label="主選單"><a href="../../zh-hant/pricing/">價格</a><a href="../../zh-hant/terms/">使用條款</a><a href="../../zh-hant/refund/">退款與撤回</a><a href="../../zh-hant/privacy/">隱私權政策</a><a href="../../zh-hant/delete/" aria-current="page">刪除資料</a></nav>
 <h1 class="g-title">刪除 Samepaste 資料</h1>
 <p class="meta g-meta"><span>更新於 <time datetime="2026-11-19">2026-11-19</time></span></p>
 <div class="g-intro"><p>本頁適用於 philaxis 開發的剪貼簿 App Samepaste，包括 Android 手機和平板版（Google Play）以及 Windows 電腦版。這裡寫了如何刪除 App 產生的資料，以及刪除後還會保留什麼。</p><p>Samepaste 沒有自己的帳戶：不用註冊，沒有密碼，你複製的內容也不會儲存在任何伺服器上。不過，用 Google 登入時，App 內建的連線服務（Tailscale）會為你建立一個帳戶，讓你的裝置找到彼此。第 3 步會刪除它。</p></div>
-<section class="pv" aria-labelledby="pv-0"><h2 id="pv-0">刪除步驟</h2><ol class="u-steps"><li><h3>在每台裝置上清除紀錄並登出</h3><p>在 Samepaste 的設定中點選「立即清除」，再點「清除」確認。這會刪除這台裝置上的紀錄，包括從圖片中辨識出的文字。接著在設定的「Google 帳戶」欄位登出。</p></li><li><h3>解除安裝 App</h3><p>在每台手機、平板和電腦上解除安裝 Samepaste。App 留在裝置上的一切，包括設定，都會一併刪除。</p></li><li><h3>刪除連線服務帳戶</h3><p>開啟 <a href="https://console.tailscale.com/admin/settings/general">Tailscale 管理控制台</a>，用同一個 Google 帳戶登入。選擇「Delete tailnet」，再點「Delete」確認，Tailscale Inc. 就會刪除你的裝置清單、裝置名稱和電子郵件地址。之後如果再用這個帳戶登入 Samepaste，會重新建立一個帳戶。</p></li><li><h3>其餘資料請寄信刪除</h3><p>從任何信箱寄信到 philaxis.dev@gmail.com，告訴我你登入時用的 Google 帳戶。不需要安裝 App。我會刪除你的購買紀錄和你寄給我的郵件，然後回覆你。</p></li></ol><p>如果你自己也在同一個 Google 帳戶下使用 Tailscale，「Delete tailnet」會連你自己的網路一起刪除。這時請在 <a href="https://console.tailscale.com/admin/machines">Machines 頁面</a>只移除裝有 Samepaste 的裝置。</p></section>
-<section class="pv" aria-labelledby="pv-1"><h2 id="pv-1">會刪除的資料</h2><ul class="facts"><li>裝置上的紀錄和從圖片中辨識出的文字：點選「立即清除」或解除安裝 App 後，立即從該裝置刪除。</li><li>Tailscale Inc. 保存的裝置名稱、電子郵件地址和 IP 位址：刪除 tailnet 後從其伺服器刪除。根據 Tailscale 的說明，診斷記錄和備份中的副本通常會在 60 天內自動消失。</li><li>RevenueCat 上的購買紀錄：收到你的郵件後刪除。</li><li>你寄給我的郵件（包括這次請求）：回覆後刪除。先前為測試版福利留下的電子郵件地址，在寄出兌換碼後刪除。</li></ul></section>
-<section class="pv" aria-labelledby="pv-2"><h2 id="pv-2">會保留的資料和保留期限</h2><ul class="facts"><li>使用統計和當機報告（僅在你選擇傳送時）：只帶有一個隨機 ID，不含你的姓名、電子郵件地址或 Google 帳戶，因此無法單獨挑出某個人的資料來刪除。14 個月後自動刪除。</li><li>Google Play 和 Paddle 的購買和稅務紀錄：由它們依法律要求的期限保存。</li><li>你複製的內容：從不儲存在伺服器上，因此那裡沒有需要刪除的內容。</li></ul></section>
+<section class="pv" aria-labelledby="pv-0"><h2 id="pv-0">刪除步驟</h2><ol class="u-steps"><li><h3>在每台裝置上清除紀錄並登出</h3><p>在 Samepaste 的設定中點選「立即清除」，再點「清除」確認。這會刪除這台裝置上的紀錄，包括從圖片中辨識出的文字。接著在設定的「Google 帳戶」欄位登出。</p></li><li><h3>解除安裝 App</h3><p>在每台手機、平板和電腦上解除安裝 Samepaste。App 留在裝置上的一切，包括設定，都會一併刪除。</p></li><li><h3>刪除連線服務帳戶</h3><p>開啟 <a href="https://console.tailscale.com/admin/settings/general">Tailscale 管理控制台</a>，用同一個 Google 帳戶登入。選擇「Delete tailnet」，再點「Delete」確認，Tailscale Inc. 就會刪除你的裝置清單、裝置名稱和電子郵件地址。之後如果再用這個帳戶登入 Samepaste，會重新建立一個帳戶。</p></li><li><h3>其餘資料請寄信刪除</h3><p>從任何信箱寄信到 philaxis.dev@gmail.com，告訴我你登入時用的 Google 帳戶。不需要安裝 App。收到請求後，我會刪除 RevenueCat 用於確認 Pro 權限的雜湊識別碼及其關聯購買紀錄，回覆後再刪除來信。</p></li></ol><p>如果你自己也在同一個 Google 帳戶下使用 Tailscale，「Delete tailnet」會連你自己的網路一起刪除。這時請在 <a href="https://console.tailscale.com/admin/machines">Machines 頁面</a>只移除裝有 Samepaste 的裝置。</p></section>
+<section class="pv" aria-labelledby="pv-1"><h2 id="pv-1">會刪除的資料</h2><ul class="facts"><li>裝置上的紀錄和從圖片中辨識出的文字：點選「立即清除」或解除安裝 App 後，立即從該裝置刪除。</li><li>Tailscale Inc. 保存的裝置名稱、電子郵件地址和 IP 位址：刪除 tailnet 後從其伺服器刪除。根據 Tailscale 的說明，診斷記錄和備份中的副本通常會在 60 天內自動消失。</li><li>RevenueCat 的雜湊識別碼與關聯購買紀錄：收到請求後刪除。</li><li>你寄給我的郵件（包括這次請求）：回覆後刪除。先前為測試版福利留下的電子郵件地址，在寄出兌換碼後刪除。</li></ul></section>
+<section class="pv" aria-labelledby="pv-2"><h2 id="pv-2">會保留的資料和保留期限</h2><ul class="facts"><li>使用統計和當機報告（僅在你選擇傳送時）：只帶有一個隨機 ID，不含你的姓名、電子郵件地址或 Google 帳戶，因此無法單獨挑出某個人的資料來刪除。使用統計在 14 個月後刪除。當機報告的保存期限依服務設定與服務提供者政策而定。</li><li>Google Play 和 Paddle 的購買和稅務紀錄：由它們依法律要求的期限保存。</li><li>你複製的內容：從不儲存在伺服器上，因此那裡沒有需要刪除的內容。</li></ul></section>
 <section class="pv" aria-labelledby="pv-3"><h2 id="pv-3">更多</h2><p>離開你裝置的所有資料以及接收方，都寫在<a href="../../zh-hant/privacy/">隱私權政策</a>裡。有問題：philaxis.dev@gmail.com</p></section>
 </main>
 <footer class="wrap foot-site">
@@ -81,8 +83,12 @@ if(!ask||get('sp-consent')==='granted')S.load()})();</script>
 <ul class="fine">
 <li>討厭思緒被打斷，所以做了它</li>
 <li><a href="mailto:philaxis.dev@gmail.com">philaxis.dev@gmail.com</a></li>
+<li><a href="../../zh-hant/pricing/">價格</a></li>
+<li><a href="../../zh-hant/terms/">使用條款</a></li>
+<li><a href="../../zh-hant/refund/">退款與撤回</a></li>
 <li><a href="../../zh-hant/privacy/">隱私權政策</a></li>
 <li><a href="../../zh-hant/delete/">刪除資料</a></li>
+<li><a href="https://slint.dev">Made with Slint</a> · Windows</li>
 <li class="stats-ctl" hidden><span data-on>瀏覽統計已開啟。</span><span data-off>瀏覽統計已關閉。</span> <button type="button" class="linkish" data-stats-toggle data-label-off="關閉統計" data-label-on="開啟統計">關閉統計</button></li><li>© 2026 philaxis</li>
 </ul>
 </footer>
